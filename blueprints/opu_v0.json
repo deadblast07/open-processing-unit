@@ -1,0 +1,42 @@
+{
+  "name": "opu_v0",
+  "version": "0.1.0",
+  "array_size": [4, 4],
+  "array": {
+    "config": {
+      "type": "weight-stationary systolic array",
+      "rows": 4,
+      "cols": 4,
+      "weight_bitwidth": 8,
+      "input_bitwidth": 8,
+      "accumulator_bitwidth": 32
+    }
+  },
+  "memory": {
+    "weight_sram": {
+      "size_bytes": 32768,
+      "description": "32KB weight stationary storage"
+    },
+    "activation_sram": {
+      "size_bytes": 8192,
+      "organization": "ping-pong",
+      "description": "8KB ping-pong buffer for activations"
+    }
+  },
+  "vpu_operations": {
+    "bias_add": {
+      "enabled": true,
+      "accumulator_bitwidth": 32
+    },
+    "relu": {
+      "enabled": true,
+      "applied_after": "bias_add"
+    },
+    "right_bit_shift": {
+      "enabled": true,
+      "shift_amount": 4,
+      "post_activation": true
+    }
+  },
+  "description": "4x4 weight-stationary systolic array VPU blueprint v0"
+}
